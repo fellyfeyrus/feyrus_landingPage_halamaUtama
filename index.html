@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paket Landing Page - Outfit Premium</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #ffd6eb, #fff0f6);
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: #4a4a4a;
+      }
+
+      /* HEADER */
+      header {
+        text-align: center;
+        padding: 80px 20px 40px;
+      }
+
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        color: #b03060;
+      }
+
+      header p {
+        margin-top: 15px;
+        color: #7a5a6c;
+        font-size: 16px;
+      }
+
+      .toggle-btn {
+        margin-top: 25px;
+        background: linear-gradient(135deg, #ff8fc7, #ff5fa2);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        cursor: pointer;
+        display: inline-block;
+        font-weight: 500;
+        box-shadow: 0 5px 20px rgba(255, 95, 162, 0.4);
+        transition: 0.3s;
+      }
+
+      .toggle-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 95, 162, 0.6);
+      }
+
+      /* PRICING */
+      .pricing-wrapper {
+        overflow-x: auto;
+        padding: 40px 30px 80px;
+      }
+
+      .pricing {
+        display: flex;
+        gap: 30px;
+        flex-wrap: nowrap;
+        min-width: max-content;
+      }
+
+      /* CARD STYLE */
+      .card {
+        flex: 0 0 290px;
+        padding: 35px 25px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15);
+        text-align: center;
+        transition: 0.4s;
+        position: relative;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+      }
+
+      /* POPULAR */
+      .card.popular {
+        background: linear-gradient(135deg, #ff9ecf, #ff5fa2);
+        color: white;
+        transform: scale(1.07);
+        box-shadow: 0 15px 50px rgba(255, 95, 162, 0.6);
+      }
+
+      .card.popular .price {
+        color: white;
+      }
+
+      .badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: white;
+        color: #ff5fa2;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* TEXT */
+      .card h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      .price {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 15px 0;
+        color: #ff5fa2;
+      }
+
+      .features {
+        list-style: none;
+        margin: 20px 0;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      .features li {
+        margin: 10px 0;
+      }
+
+
+      /* BUTTON LINK STYLE */
+.btn-pilih {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+  background: linear-gradient(135deg, #ff8fc7, #ff5fa2);
+  color: white;
+  box-shadow: 0 6px 20px rgba(255, 95, 162, 0.4);
+}
+
+/* Hover effect */
+.btn-pilih:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(255, 95, 162, 0.6);
+}
+
+/* Arrow icon */
+.btn-pilih::after {
+  content: "→";
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.btn-pilih:hover::after {
+  transform: translateX(4px);
+}
+
+/* Khusus card populer */
+.card.popular .btn-pilih {
+  background: white;
+  color: #ff5fa2;
+  box-shadow: 0 6px 25px rgba(255,255,255,0.4);
+}
+
+.card.popular .btn-pilih:hover {
+  background: #ffe6f0;
+}
+
+      /* Scrollbar soft */
+      .pricing-wrapper::-webkit-scrollbar {
+        height: 8px;
+      }
+      .pricing-wrapper::-webkit-scrollbar-thumb {
+        background: #ffc2dc;
+        border-radius: 10px;
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #a06080;
+      }
+      /* ===== PRO SPECIAL UPGRADE ===== */
+.card.popular {
+  background: linear-gradient(135deg, #ff4fa3, #ff2f92);
+  transform: scale(1.12);
+  box-shadow:
+    0 20px 60px rgba(255, 47, 146, 0.7),
+    0 0 40px rgba(255, 105, 180, 0.6);
+  border: 2px solid rgba(255,255,255,0.5);
+  animation: proGlow 2.5s infinite ease-in-out;
+  z-index: 5;
+}
+
+@keyframes proGlow {
+  0% { box-shadow: 0 20px 60px rgba(255, 47, 146, 0.7); }
+  50% { box-shadow: 0 30px 90px rgba(255, 47, 146, 1); }
+  100% { box-shadow: 0 20px 60px rgba(255, 47, 146, 0.7); }
+}
+
+.card.popular h2 {
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.card.popular .price {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.card.popular .features li {
+  font-weight: 500;
+  position: relative;
+  padding-left: 5px;
+}
+
+.card.popular .features li::marker {
+  color: #fff;
+}
+
+.card.popular .btn-pilih {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 14px 34px;
+  transform: scale(1.05);
+}
+
+.card.popular .btn-pilih:hover {
+  transform: scale(1.1) translateY(-4px);
+}
+
+/* Badge lebih elegan */
+.card.popular .badge {
+  top: -14px;
+  right: -14px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Paket Landing Page </h1>
+      <p>
+        Tampilan premium untuk meningkatkan branding & konversi penjualan kamu
+      </p>
+      <div class="toggle-btn" onclick="togglePrice()">
+        Switch ke Harga Tahunan
+      </div>
+    </header>
+
+    <div class="pricing-wrapper">
+      <section class="pricing">
+        <div class="card">
+          <h2>Paket Mini</h2>
+          <div class="price" data-month="150000" data-year="1500000">
+            Rp 150.000
+          </div>
+          <ul class="features">
+            <li>✔ 1 landing page sederhana (1 layar) </li>
+            <li>✔ Judul + deskripsi singkat produk </li>
+            <li>✔ Desain template sederhana</li>
+            <li>✔ tampilan mobile friendly </li>
+            <li>✔ 1 tombol WhatsApp</li>
+            <li>✔ 1 gambar produk</li>
+            
+          </ul>
+          <a href="https://fellyfeyrus.github.io/feyrus_projek1/" class="btn-pilih"> Preview</a>
+        </div>
+
+        <div class="card">
+          <h2> Paket Basic</h2>
+          <div class="price" data-month="250000" data-year="2500000">
+            Rp 250.000
+          </div>
+          <ul class="features">
+            <li>✔ Warna & teks disesuaikan brand</li>
+            <li>✔ Judul + keunggulan produk</li>
+            <li>✔ Tampilan Mobile friendly</li>
+            <li>✔ Tombol WhatsApp / Order</li>
+            <li>✔ 2–3 gambar produk</li>
+            <li>✔ 1 Landing Page</li>
+          </ul>
+          <a href="https://fellyfeyrus.github.io/feyrus_projek2/" class="btn-pilih"> Preview</a>
+        </div>
+
+        <div class="card popular">
+          <div class="badge">🔥 BEST VALUE</div>
+          <h2> Paket Pro</h2>
+          <div class="price" data-month="850000" data-year="8500000">
+            Rp 850.000
+          </div>
+          <ul class="features">
+            <li>✔ CTA WhatsApp & form order</li>
+            <li>✔ 1 landing page custom</li>
+            <li>✔ Siap dipakai promosi</li>
+            <li>✔ Copywriting ringan</li>
+            <li>✔ Testimoni + FAQ</li>
+            <li>✔ Galeri produk</li>
+            <li>✔ 2x revisi</li>
+          </ul>
+          <a href="https://fellyfeyrus.github.io/feyrus_projek3/" class="btn-pilih"> Preview</a>
+        </div>        
+
+        <div class="card">
+          <h2>Paket Plus</h2>
+          <div class="price" data-month="400000" data-year="4000000">
+            Rp 400.000
+          </div>
+          <ul class="features">
+            <li>✔ Tombol WhatsApp & form order sederhana</li>
+            <li>✔ Deskripsi produk lebih detail</li>
+            <li>✔ Desain rapi & respons</li>
+            <li>✔ Desain rapi & respons</li>
+            <li>✔ 1–2 testimoni</li>
+          </ul>
+          <a href="https://fellyfeyrus.github.io/feyrus_projek4/" class="btn-pilih"> Preview </a>
+        </div>
+
+        <div class="card">
+          <h2>Paket Standart</h2>
+          <div class="price" data-month="600000" data-year="6000000">
+            Rp 600.000
+          </div>
+          <ul class="features">
+            <li>✔ Tombol order + link marketplace</li>
+            <li>✔ Penjelasan produk + manfaat</li>
+            <li>✔ 1 landing page profesional</li>
+            <li>✔ Testimoni & FAQ singkat</li>
+            <li>✔ Galeri produk</li>
+            <li>✔ 1x revisi</li>
+          </ul>
+          <a href="https://fellyfeyrus.github.io/feyrus_projek5/" class="btn-pilih">Preview </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2026 Feyrus Chalisa — XII TKJ 1 ✨</footer>
+
+    <script>
+      let yearly = false;
+
+      function togglePrice() {
+        const prices = document.querySelectorAll(".price");
+        const toggleBtn = document.querySelector(".toggle-btn");
+        yearly = !yearly;
+
+        prices.forEach((price) => {
+          const month = price.getAttribute("data-month");
+          const year = price.getAttribute("data-year");
+
+          if (yearly) {
+            price.textContent =
+              "Rp " + new Intl.NumberFormat("id-ID").format(year);
+            toggleBtn.textContent = "Switch ke Harga Bulanan";
+          } else {
+            price.textContent =
+              "Rp " + new Intl.NumberFormat("id-ID").format(month);
+            toggleBtn.textContent = "Switch ke Harga Tahunan";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
